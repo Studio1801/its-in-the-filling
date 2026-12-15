@@ -35,6 +35,8 @@ h1,h2,h3{text-wrap:balance}
 @media (prefers-reduced-motion:reduce){.bob,.pop,.pop-b,.spin-slow,.twinkle,.pop.bob,.wig-h:hover,.ltr:hover{animation:none!important}.par{transform:none!important}*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="assets/order.css">
+<link rel="stylesheet" href="assets/motion.css">
+<script>document.documentElement.classList.add('m-js');setTimeout(function(){document.documentElement.classList.add('m-ready')},2500)</script>
 </head>
 <body>
 <div style="width:100%;overflow:hidden;background:#FFFFFF">
@@ -405,6 +407,7 @@ h1,h2,h3{text-wrap:balance}
 
 </div>
 
+<script src="assets/motion.js"></script>
 <script>
 (() => {
   // Carousels (cookies, cheesecakes): click a side item to bring it to the middle
@@ -426,11 +429,17 @@ h1,h2,h3{text-wrap:balance}
       b.setAttribute('aria-label', 'Show ' + at(i + Number(b.dataset.step)).name);
     });
   };
+  // preload every carousel picture so a swap never flashes
+  Object.values(CAROUSELS).flat().forEach((it) => { const p = new Image(); p.src = it.src; });
+  const busy = {};
   document.querySelectorAll('[data-carousel]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const key = btn.dataset.carousel;
-      index[key] += Number(btn.dataset.step);
-      render(key);
+      const key = btn.dataset.carousel, dir = Number(btn.dataset.step);
+      if (busy[key]) return;
+      busy[key] = true; setTimeout(() => { busy[key] = false; }, 420);
+      index[key] += dir;
+      const M = window.ITFMotion;
+      if (M) M.carouselSwap(key, dir, () => render(key)); else render(key);
     });
   });
 

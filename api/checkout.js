@@ -1,7 +1,7 @@
 // POST /api/checkout — creates a Stripe Checkout Session for a box.
 // Prices are always re-read from menu.json on the server, never trusted from the browser.
 // Needs the STRIPE_SECRET_KEY environment variable (Vercel → Project → Settings → Environment Variables).
-const { menu, stockLeft, packLines } = require('./_lib');
+const { menu, stockLeft, packLines, stripe } = require('./_lib');
 
 const clean = (v, max = 200) => String(v ?? '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max);
 
@@ -17,6 +17,15 @@ module.exports = async (req, res) => {
 
   let body = req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = null; } }
+
+  // Customer came back from Stripe without paying: free the treats they were holding right away.
+  if (body && body.release) {
+    const id = String(body.release);
+    if (!/^cs_(test_|live_)?[A-Za-z0-9]{10,}$/.test(id)) return fail(res, 400, 'bad_request', 'Unknown checkout.');
+    try { await stripe(key, `checkout/sessions/${id}/expire`, { method: 'POST' }); } catch (e) { /* already paid or expired */ }
+    return res.status(200).json({ ok: true });
+  }
+
   if (!body || !Array.isArray(body.items) || !body.items.length) return fail(res, 400, 'empty', 'Your box is empty.');
 
   const drop = menu.drop;
@@ -81,6 +90,8 @@ module.exports = async (req, res) => {
   p.set('customer_email', email);
   p.set('success_url', `${origin}/?order=success&session_id={CHECKOUT_SESSION_ID}`);
   p.set('cancel_url', `${origin}/?order=cancelled`);
+  // Hold the treats for 31 minutes (Stripe's minimum is 30). Unpaid holds free up on their own.
+  p.set('expires_at', String(Math.floor(Date.now() / 1000) + 31 * 60));
   let i = 0;
   for (const { item, option, qty } of lines) {
     p.set(`line_items[${i}][quantity]`, String(qty));
@@ -121,7 +132,7 @@ module.exports = async (req, res) => {
       console.error('Stripe error', session && session.error);
       return fail(res, 502, 'stripe_error', 'We could not open checkout. Please try again in a moment.');
     }
-    return res.status(200).json({ url: session.url });
+    return res.status(200).json({ url: session.url, id: session.id });
   } catch (e) {
     console.error(e);
     return fail(res, 502, 'stripe_unreachable', 'We could not reach the payment service. Please try again.');

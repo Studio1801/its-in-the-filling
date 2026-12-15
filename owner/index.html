@@ -47,7 +47,11 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-18px;height:20
 nav.tabs{display:flex;gap:4px;margin-top:14px;overflow-x:auto;scrollbar-width:none}
 nav.tabs button{appearance:none;border:0;background:none;cursor:pointer;padding:10px 16px 14px;font:800 16px 'Gluten',cursive;color:var(--berry);opacity:.7;position:relative;white-space:nowrap}
 nav.tabs button[aria-selected="true"]{opacity:1}
-nav.tabs button[aria-selected="true"]::after{content:"";position:absolute;left:14px;right:14px;bottom:6px;height:4px;border-radius:4px;background:var(--hot)}
+nav.tabs{position:relative}
+nav.tabs button{transition:opacity .3s,transform .4s var(--spring)}
+nav.tabs button:hover{opacity:1}
+nav.tabs button:active{transform:scale(.95)}
+.tab-ink{position:absolute;left:0;bottom:6px;height:4px;width:10px;border-radius:4px;background:var(--hot);transform-origin:0 50%;transition:transform .6s var(--glide),width .6s var(--glide);pointer-events:none}
 .badge{display:inline-flex;min-width:20px;height:20px;align-items:center;justify-content:center;border-radius:999px;background:var(--berry);color:#fff;font:800 11px 'Gluten',cursive;padding:0 5px;margin-left:4px;vertical-align:2px}
 .demo{background:var(--berry);color:#FFE3EE;font-size:13.5px;text-align:center;padding:8px 16px}
 .demo button{appearance:none;border:0;background:none;color:#fff;text-decoration:underline;cursor:pointer;font-weight:700}
@@ -181,6 +185,72 @@ textarea:focus{outline:0;border-color:var(--hot);box-shadow:0 0 0 4px rgba(227,6
 .signin .alt button{appearance:none;border:0;background:none;color:var(--berry);font-weight:700;text-decoration:underline;cursor:pointer}
 @media print{header,nav,.side,.toolbar,.h-act,.demo,.wk-nav,.pipe,.hint{display:none!important}body,main{background:#fff;padding:0}.day{break-inside:avoid;background:#fff;border:1px solid #ccc}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ============ motion ============ */
+:root{--spring:cubic-bezier(.34,1.56,.64,1);--glide:cubic-bezier(.16,1,.3,1)}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-out .32s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vt-in .6s var(--glide) both}
+@keyframes vt-out{to{opacity:0;transform:scale(.985);filter:blur(6px)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(22px)}}
+.btn{transition:transform .4s var(--spring),background-color .25s,box-shadow .4s var(--spring),color .25s}
+.btn:active{transform:scale(.94)!important;transition-duration:.08s}
+.btn.hot:hover{box-shadow:5px 7px 0 var(--berry);transform:translate(-1px,-2px)}
+.btn.hot:active{box-shadow:1px 1px 0 var(--berry);transform:translate(2px,3px)!important}
+.stage{transition:transform .5s var(--spring),box-shadow .5s var(--spring),background-color .3s,border-color .3s}
+.stage:hover{transform:translateY(-4px);box-shadow:6px 9px 0 var(--pink)}
+.stage:active{transform:scale(.97)}
+.stage b{display:inline-block}
+.chip{transition:transform .45s var(--spring),background-color .3s,color .3s,border-color .3s}
+.chip:hover{transform:translateY(-2px)}
+.chip:active{transform:scale(.93);transition-duration:.08s}
+.chip[aria-pressed="true"]{transform:rotate(-1.5deg)}
+.ocard{transition:transform .5s var(--spring),border-color .25s,box-shadow .5s var(--glide)!important}
+.ocard:hover{transform:translateY(-3px) rotate(-.4deg);box-shadow:0 14px 26px -12px rgba(110,11,62,.35)}
+.ocard:active{transform:scale(.98)}
+.ocard.flash{animation:flash 1.1s var(--glide)}
+@keyframes flash{0%{box-shadow:0 0 0 0 rgba(227,60,140,.55)}30%{box-shadow:0 0 0 8px rgba(227,60,140,.25)}100%{box-shadow:0 0 0 14px rgba(227,60,140,0)}}
+.ocard.is-fresh{border-color:var(--hot);animation:fresh 2.2s var(--glide) infinite}
+.ocard.is-fresh .oc-name::after{content:"New";margin-left:8px;font:800 11px 'Gluten',cursive;color:#fff;background:var(--hot);border-radius:999px;padding:2px 8px;vertical-align:2px}
+@keyframes fresh{0%,100%{box-shadow:0 0 0 0 rgba(227,60,140,.35)}50%{box-shadow:0 0 0 7px rgba(227,60,140,0)}}
+tr.is-fresh td:first-child{box-shadow:inset 4px 0 0 var(--hot)}
+.pill{transition:background-color .4s,color .4s}
+.prog i,.bar i{transition:width .9s var(--glide)}
+.day{transition:background-color .4s,outline-color .4s}
+tbody tr td{transition:background-color .2s}
+.live{display:inline-flex;align-items:center;gap:7px}
+.live i{width:8px;height:8px;border-radius:50%;background:#1D9A5B;position:relative}
+.live i::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:ping 1.8s cubic-bezier(0,0,.2,1) infinite}
+.live.is-demo i{background:var(--hot)}
+.live.off i{background:#B9A2AE}.live.off i::after{display:none}
+@keyframes ping{75%,100%{transform:scale(2.6);opacity:0}}
+#refresh svg{transition:transform .6s var(--glide)}
+#refresh.spin svg{animation:spin 0.9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.toast{display:flex;align-items:center;gap:10px;transition:transform .6s var(--spring),opacity .3s,visibility .3s!important}
+.toast::before{content:"";width:18px;height:18px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFB9D3' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat}
+.scrim{transition:opacity .45s var(--glide),backdrop-filter .45s var(--glide)}
+.scrim.open{backdrop-filter:blur(4px)}
+.drawer{transition:transform .7s cubic-bezier(.19,1,.22,1)!important}
+.drawer:not(.open){box-shadow:none;transition:transform .7s cubic-bezier(.19,1,.22,1),box-shadow 0s .7s!important}
+.steps span{transition:background-color .45s var(--glide),border-color .45s,color .45s,transform .5s var(--spring)}
+.steps span.on{transform:translateY(-1px)}
+#drClose{transition:transform .5s var(--spring),background-color .2s}
+#drClose:hover{transform:rotate(90deg)}
+.signin .panel{animation:panel-in .9s var(--spring) both}
+@keyframes panel-in{from{opacity:0;transform:translateY(40px) scale(.94) rotate(-1.5deg)}}
+.signin .panel>*{animation:rise .7s var(--glide) backwards}
+.signin .panel>*:nth-child(2){animation-delay:.12s}.signin .panel>*:nth-child(3){animation-delay:.17s}.signin .panel>*:nth-child(4){animation-delay:.22s}.signin .panel>*:nth-child(5){animation-delay:.27s}.signin .panel>*:nth-child(7){animation-delay:.32s}.signin .panel>*:nth-child(8){animation-delay:.37s}
+.signin .panel>svg{animation:hat 1s var(--spring) .1s backwards}
+@keyframes hat{from{opacity:0;transform:translateY(-30px) rotate(-25deg) scale(.6)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.signin .panel.shake{animation:shake .5s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
+.signin.leaving .panel{animation:panel-out .45s cubic-bezier(.5,0,.75,0) forwards}
+@keyframes panel-out{to{opacity:0;transform:translateY(-24px) scale(.96)}}
+.brand svg{transition:transform .6s var(--spring)}
+.brand:hover svg{transform:rotate(-12deg) scale(1.08)}
+.bk-item b{display:inline-block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}::view-transition-old(root),::view-transition-new(root){animation:none}}
 </style>
 </head>
 <body>
@@ -210,8 +280,8 @@ textarea:focus{outline:0;border-color:var(--hot);box-shadow:0 0 0 4px rgba(227,6
           <span><b>It's in the Filling!</b><small>Order book</small></span>
         </a>
         <div class="h-act">
-          <span class="muted" id="synced" style="font-size:13px"></span>
-          <button class="btn sm" type="button" id="refresh">Refresh</button>
+          <span class="muted live" id="synced" style="font-size:13px"><i></i><span></span></span>
+          <button class="btn sm" type="button" id="refresh"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>Refresh</button>
           <button class="btn sm" type="button" id="signout">Sign out</button>
         </div>
       </div>
@@ -219,6 +289,7 @@ textarea:focus{outline:0;border-color:var(--hot);box-shadow:0 0 0 4px rgba(227,6
         <button role="tab" aria-selected="true" data-tab="week">This week</button>
         <button role="tab" aria-selected="false" data-tab="all">All orders <span class="badge" id="allCount">0</span></button>
         <button role="tab" aria-selected="false" data-tab="bake">Bake &amp; pack list</button>
+        <span class="tab-ink" aria-hidden="true"></span>
       </nav>
     </div>
   </header>
@@ -288,7 +359,42 @@ textarea:focus{outline:0;border-color:var(--hot);box-shadow:0 0 0 4px rgba(227,6
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const money = (c) => '$' + (c / 100).toLocaleString('en-US', { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 });
-  const KEY = 'itf-owner-key', DEMO = 'itf-owner-demo-v1';
+  const KEY = 'itf-owner-key', DEMO = 'itf-owner-demo-v1', PREVIEW = 'itf-preview-orders';
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const GLIDE = 'cubic-bezier(.16,1,.3,1)', SPRING = 'cubic-bezier(.34,1.56,.64,1)';
+  const anim = (el, kf, o) => (still || !el || !el.animate ? null : el.animate(kf, o));
+  const enter = (els, { x = 0, y = 16, step = 40, delay = 0, dur = 600 } = {}) => els.forEach((el, i) => anim(el, [{ opacity: 0, transform: `translate(${x}px,${y}px)` }, { opacity: 1, transform: 'none' }], { duration: dur, delay: delay + i * step, easing: GLIDE, fill: 'backwards' }));
+  // FLIP: cards glide to their new spot when the list changes
+  function flip(sel, change) {
+    if (still) { change(); return; }
+    const before = new Map($$(sel).map((el) => [el.dataset.open, el.getBoundingClientRect()]));
+    change();
+    const fresh = [];
+    $$(sel).forEach((el) => {
+      const a = before.get(el.dataset.open); const b = el.getBoundingClientRect();
+      if (!a) { fresh.push(el); return; }
+      const dx = a.left - b.left, dy = a.top - b.top;
+      if (Math.abs(dx) > 1 || Math.abs(dy) > 1) el.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: 650, easing: GLIDE });
+    });
+    if (before.size) fresh.forEach((el, i) => el.animate([{ opacity: 0, transform: 'scale(.92) translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 60 + i * 30, easing: SPRING, fill: 'backwards' }));
+  }
+  // bars and numbers grow from where they were
+  function keepWidths(root, change) {
+    const old = new Map($$('[data-w]', root).map((el) => [el.dataset.w, el.style.width]));
+    change();
+    if (still) return;
+    $$('[data-w]', root).forEach((el) => { const w = el.style.width, o = old.has(el.dataset.w) ? old.get(el.dataset.w) : '0%'; if (o !== w) el.animate([{ width: o }, { width: w }], { duration: 900, easing: GLIDE }); });
+  }
+  const numsWas = {};
+  function countUp(el, key) {
+    const to = Number(el.textContent) || 0, from = key in numsWas ? numsWas[key] : 0; numsWas[key] = to;
+    if (still || from === to) return;
+    const t0 = performance.now(); el.textContent = from;
+    const tick = (n) => { const t = Math.min(1, (n - t0) / 600); el.textContent = Math.round(from + (to - from) * (1 - (1 - t) ** 3)); if (t < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+    anim(el, [{ transform: 'scale(1)' }, { transform: 'scale(1.25)' }, { transform: 'scale(1)' }], { duration: 500, easing: SPRING });
+  }
+  const fresh = new Set(); // orders that arrived while the page was open
   const STAT = {
     new: { label: 'To bake', hint: 'Paid, not boxed yet' },
     ready: { label: 'Boxed & ready', hint: 'Waiting for pickup or delivery' },
@@ -298,7 +404,7 @@ textarea:focus{outline:0;border-color:var(--hot);box-shadow:0 0 0 4px rgba(227,6
   const doneLabel = (o) => (o.method === 'delivery' ? 'Delivered' : 'Picked up');
   const statusLabel = (o) => (o.status === 'done' ? doneLabel(o) : STAT[o.status].label);
 
-  let MENU = null, ORDERS = [], demo = false, pw = '';
+  let MENU = null, ORDERS = [], demo = false, pw = '', STOCK = null, loadedOnce = false;
   let weekStart = null, stageFilter = '', open = null;
 
   // ---------- dates ----------
@@ -361,11 +467,28 @@ textarea:focus{outline:0;border-color:var(--hot);box-shadow:0 0 0 4px rgba(227,6
     return j.orders || [];
   }
   async function load() {
-    if (demo) { ORDERS = loadDemo() || sample(); saveDemo(); }
-    else { ORDERS = await fetchOrders(); }
-    $('#synced').textContent = demo ? 'Sample data' : `Updated ${new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}`;
+    const had = new Set(ORDERS.map((o) => o.id)), first = !ORDERS.length && !loadedOnce;
+    if (demo) {
+      ORDERS = loadDemo() || sample();
+      // test orders placed on the shop page (before Stripe is connected) show up here too
+      let tests = []; try { tests = JSON.parse(localStorage.getItem(PREVIEW) || '[]'); } catch (e) {}
+      tests.forEach((t) => { if (!ORDERS.some((o) => o.id === t.id)) ORDERS.push(t); });
+      saveDemo(); STOCK = null;
+    } else {
+      const [orders, stock] = await Promise.all([fetchOrders(), fetch('/api/stock', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null)]);
+      ORDERS = orders; STOCK = stock && stock.left ? stock.left : null;
+    }
+    loadedOnce = true;
+    const arrived = first ? [] : ORDERS.filter((o) => !had.has(o.id));
+    arrived.forEach((o) => fresh.add(o.id));
+    const live = $('#synced'); live.classList.toggle('is-demo', demo); live.classList.remove('off');
+    $('span', live).textContent = demo ? 'Sample data · synced with the shop' : `Live · updated ${new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}`;
     if (!weekStart) weekStart = defaultWeek();
     renderAll();
+    if (arrived.length) {
+      const o = arrived[arrived.length - 1];
+      toast(arrived.length === 1 ? `New order: ${o.name.split(' ')[0]}, ${fmt(parseDay(o.date), { weekday: 'short' })} ${o.window}` : `${arrived.length} new orders`);
+    }
   }
   function defaultWeek() {
     const t = todayStr();
@@ -375,6 +498,8 @@ textarea:focus{outline:0;border-color:var(--hot);box-shadow:0 0 0 4px rgba(227,6
 
   async function setStatus(o, status) {
     const prev = o.status; o.status = status; renderAll(); if (open === o) drawerRender();
+    $$(`[data-open="${CSS.escape(o.id)}"].ocard`).forEach((c) => { c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash'); });
+    const onStep = $('#drBody .steps span.on:last-of-type'); anim(onStep, [{ transform: 'scale(.8)' }, { transform: 'scale(1.08)' }, { transform: 'none' }], { duration: 500, easing: SPRING });
     if (demo) { saveDemo(); toast(`${o.name.split(' ')[0]}: ${statusLabel(o)}`); return; }
     try {
       const r = await fetch('/api/orders', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-owner-key': pw }, body: JSON.stringify({ id: o.id, status }) });
@@ -390,7 +515,9 @@ textarea:focus{outline:0;border-color:var(--hot);box-shadow:0 0 0 4px rgba(227,6
     const a = ymd(weekStart), b = ymd(addDays(weekStart, 6));
     return ORDERS.filter((o) => o.date >= a && o.date <= b);
   }
-  function renderWeek() {
+  let skipFlip = false;
+  function renderWeek() { if (skipFlip) renderWeekNow(); else flip('#days .ocard', () => keepWidths($('#v-week'), renderWeekNow)); $$('#pipe .stage b').forEach((b, i) => countUp(b, 'stage' + i)); }
+  function renderWeekNow() {
     const end = addDays(weekStart, 6);
     const live = weekOrders().filter((o) => o.status !== 'cancelled');
     $('#wkTitle').textContent = `Week of ${fmt(weekStart, { month: 'short', day: 'numeric' })}`;
@@ -417,7 +544,7 @@ textarea:focus{outline:0;border-color:var(--hot);box-shadow:0 0 0 4px rgba(227,6
       const dd = parseDay(d);
       return `<div class="day${d === t ? ' today' : ''}">
         <div class="day-h"><h3>${fmt(dd, { weekday: 'long' })}</h3><span class="muted">${fmt(dd, { month: 'short', day: 'numeric' })}${d === t ? ' · today' : ''}</span></div>
-        <div class="prog" aria-hidden="true"><i style="width:${liveDay.length ? (done / liveDay.length) * 100 : 0}%"></i></div>
+        <div class="prog" aria-hidden="true"><i data-w="prog-${d}" style="width:${liveDay.length ? (done / liveDay.length) * 100 : 0}%"></i></div>
         <div class="day-meta"><span>${done} of ${liveDay.length} handed off</span><span>${money(liveDay.reduce((s, o) => s + o.total, 0))}</span></div>
         ${shown.length ? shown.map(card).join('') : `<p class="empty-day">${all.length ? 'No orders in this step.' : 'No orders yet.'}</p>`}
       </div>`;
@@ -426,7 +553,7 @@ textarea:focus{outline:0;border-color:var(--hot);box-shadow:0 0 0 4px rgba(227,6
     renderNeeds(live); renderStock(); renderMoney(live);
   }
   function card(o) {
-    return `<button type="button" class="ocard${o.status === 'cancelled' ? ' s-cancelled-card' : ''}" data-open="${esc(o.id)}">
+    return `<button type="button" class="ocard${o.status === 'cancelled' ? ' s-cancelled-card' : ''}${fresh.has(o.id) ? ' is-fresh' : ''}" data-open="${esc(o.id)}">
       <div class="oc-top"><b>${esc(o.window || 'No time')}</b><span>${money(o.total)}</span></div>
       <div class="oc-name">${esc(o.name)}</div>
       <div class="oc-items">${esc(itemsShort(o))}</div>
@@ -455,8 +582,10 @@ textarea:focus{outline:0;border-color:var(--hot);box-shadow:0 0 0 4px rgba(227,6
     const sold = {};
     ORDERS.filter((o) => o.drop === MENU.drop.id && o.status !== 'cancelled').forEach((o) => o.lines.forEach((l) => { sold[l.id] = (sold[l.id] || 0) + l.qty; }));
     $('#stock').innerHTML = MENU.items.map((it) => {
-      const total = it.stock ?? 0, s = sold[it.id] || 0, left = Math.max(0, total - s);
-      return `<div class="stock-row"><div><b>${esc(it.name)}</b><span class="${left <= 3 ? 'note-flag' : 'muted'}">${left ? `${left} left` : 'Sold out'}</span></div><div class="bar" role="img" aria-label="${s} of ${total} sold"><i style="width:${total ? Math.min(100, (s / total) * 100) : 0}%"></i></div><div class="muted" style="font-size:12.5px"><span>${s} sold</span><span>of ${total}</span></div></div>`;
+      const total = it.stock ?? 0, s = sold[it.id] || 0;
+      const left = STOCK && it.id in STOCK ? STOCK[it.id] : Math.max(0, total - s);
+      const held = Math.max(0, total - s - left);
+      return `<div class="stock-row"><div><b>${esc(it.name)}</b><span class="${left <= 3 ? 'note-flag' : 'muted'}">${left ? `${left} left` : 'Sold out'}${held ? ` · ${held} in checkout` : ''}</span></div><div class="bar" role="img" aria-label="${s} of ${total} sold"><i data-w="stock-${it.id}" style="width:${total ? Math.min(100, (s / total) * 100) : 0}%"></i></div><div class="muted" style="font-size:12.5px"><span>${s} sold</span><span>of ${total}</span></div></div>`;
     }).join('') + `<p class="muted" style="font-size:12.5px;margin:2px 0 0">Change totals in menu.json.</p>`;
   }
   function renderMoney(live) {
@@ -471,7 +600,7 @@ textarea:focus{outline:0;border-color:var(--hot);box-shadow:0 0 0 4px rgba(227,6
   }
 
   // ---------- all orders ----------
-  let fStatus = 'all', fMethod = 'all';
+  let fStatus = 'all', fMethod = 'all', rowsAnimate = false;
   function filtered() {
     const q = $('#q').value.trim().toLowerCase();
     return ORDERS.filter((o) => (fStatus === 'all' || o.status === fStatus) && (fMethod === 'all' || o.method === fMethod)
@@ -482,13 +611,14 @@ textarea:focus{outline:0;border-color:var(--hot);box-shadow:0 0 0 4px rgba(227,6
     $('#fStatus').innerHTML = [['all', 'All'], ['new', 'To bake'], ['ready', 'Boxed'], ['done', 'Handed off'], ['cancelled', 'Cancelled']].map(([k, l]) => `<button type="button" class="chip" data-fs="${k}" aria-pressed="${fStatus === k}">${l}</button>`).join('');
     $('#fMethod').innerHTML = [['all', 'Pickup + delivery'], ['pickup', 'Pickup'], ['delivery', 'Delivery']].map(([k, l]) => `<button type="button" class="chip" data-fm="${k}" aria-pressed="${fMethod === k}">${l}</button>`).join('');
     const list = filtered();
-    $('#rows').innerHTML = list.map((o) => `<tr data-open="${esc(o.id)}" tabindex="0">
+    $('#rows').innerHTML = list.map((o) => `<tr data-open="${esc(o.id)}" tabindex="0"${fresh.has(o.id) ? ' class="is-fresh"' : ''}>
       <td><b>${fmt(parseDay(o.date), { weekday: 'short', month: 'short', day: 'numeric' })}</b><br><span class="muted">${esc(o.window)}</span></td>
       <td><b>${esc(o.name)}</b><br><span class="muted">#${esc(o.ref)} · ${esc(o.phone)}</span></td>
       <td>${esc(itemsShort(o))}${o.notes ? '<br><span class="note-flag">Has a note</span>' : ''}</td>
       <td>${o.method === 'delivery' ? 'Delivery' : 'Pickup'}</td>
       <td><span class="pill s-${o.status}">${esc(statusLabel(o))}</span></td>
       <td class="num">${money(o.total)}</td></tr>`).join('') || `<tr><td colspan="6" class="muted" style="text-align:center;padding:28px">No orders match.</td></tr>`;
+    if (rowsAnimate) { enter($$('#rows tr').slice(0, 18), { y: 10, step: 22, dur: 450 }); rowsAnimate = false; }
     $('#rowCount').textContent = `${list.length} order${list.length === 1 ? '' : 's'} · ${money(list.filter((o) => o.status !== 'cancelled').reduce((s, o) => s + o.total, 0))}`;
   }
   function csv() {
@@ -513,7 +643,8 @@ textarea:focus{outline:0;border-color:var(--hot);box-shadow:0 0 0 4px rgba(227,6
     const tally = {};
     list.forEach((o) => o.lines.forEach((l) => { const k = l.name + (l.option ? ` · ${l.option}` : ''); tally[k] = (tally[k] || 0) + l.qty; }));
     const rows = Object.entries(tally).sort((a, b) => b[1] - a[1]);
-    $('#bkList').innerHTML = rows.length ? rows.map(([k, n]) => { const [name, opt] = k.split(' · '); return `<div class="bk-item"><b>${n}</b><span>${esc(name)}${opt ? `<small>${esc(opt)}</small>` : ''}</span></div>`; }).join('') : '<p class="muted">Nothing to bake for this pick.</p>';
+    $('#bkList').innerHTML = rows.length ? rows.map(([k, n]) => { const [name, opt] = k.split(' · '); return `<div class="bk-item"><b data-n="${esc(k)}">${n}</b><span>${esc(name)}${opt ? `<small>${esc(opt)}</small>` : ''}</span></div>`; }).join('') : '<p class="muted">Nothing to bake for this pick.</p>';
+    $$('#bkList [data-n]').forEach((b) => countUp(b, 'bk' + bkScope + b.dataset.n));
     const pick = list.filter((o) => o.method === 'pickup').length;
     $('#bkFoot').textContent = list.length ? `${list.length} boxes to pack: ${pick} pickup, ${list.length - pick} delivery. ${list.filter((o) => o.notes).length} with a note.` : '';
     const k = 'itf-prep-' + ymd(weekStart);
@@ -525,7 +656,7 @@ textarea:focus{outline:0;border-color:var(--hot);box-shadow:0 0 0 4px rgba(227,6
   }
 
   // ---------- drawer ----------
-  function drawerOpen(o) { open = o; drawerRender(); $('#drawer').classList.add('open'); $('#drawer').setAttribute('aria-hidden', 'false'); $('#scrim').classList.add('open'); setTimeout(() => $('#drClose').focus(), 50); }
+  function drawerOpen(o) { if (fresh.delete(o.id)) renderAll(); open = o; drawerRender(); enter([...$('#drBody').children, $('.dr-head')], { x: 36, y: 0, step: 45, delay: 160, dur: 650 }); $('#drawer').classList.add('open'); $('#drawer').setAttribute('aria-hidden', 'false'); $('#scrim').classList.add('open'); setTimeout(() => $('#drClose').focus(), 50); }
   function drawerClose() { open = null; $('#drawer').classList.remove('open'); $('#drawer').setAttribute('aria-hidden', 'true'); $('#scrim').classList.remove('open'); }
   function drawerRender() {
     const o = open; if (!o) return;
@@ -558,11 +689,27 @@ textarea:focus{outline:0;border-color:var(--hot);box-shadow:0 0 0 4px rgba(227,6
   function renderAll() { renderWeek(); renderAllOrders(); renderBake(); $('#demoBar').hidden = !demo; }
   const find = (id) => ORDERS.find((o) => o.id === id);
   let tt; function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('show'), 2200); }
+  const TABS = ['week', 'all', 'bake']; let curTab = '';
+  function ink() {
+    const b = $('nav.tabs [aria-selected="true"]'), i = $('.tab-ink'); if (!b || !i) return;
+    i.style.width = (b.offsetWidth - 28) + 'px'; i.style.transform = `translateX(${b.offsetLeft + 14}px)`;
+  }
   function tab(name) {
+    const dir = curTab ? Math.sign(TABS.indexOf(name) - TABS.indexOf(curTab)) : 0;
     $$('nav.tabs [data-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
     $$('[data-view]').forEach((v) => { v.hidden = v.dataset.view !== name; });
+    ink();
+    if (name !== curTab) {
+      const v = $(`[data-view="${name}"]`);
+      const parts = [...v.children].flatMap((c) => (c.classList.contains('cols') || c.classList.contains('bake') ? [...c.children] : [c]));
+      enter(parts, { x: dir * 40, y: dir ? 0 : 18, step: 50, dur: 700 });
+      if (name === 'all') { rowsAnimate = true; renderAllOrders(); }
+    }
+    curTab = name;
     try { history.replaceState(null, '', '#' + name); } catch (e) {}
   }
+  addEventListener('resize', ink);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ink);
 
   document.addEventListener('click', (e) => {
     const t = e.target;
@@ -582,20 +729,49 @@ textarea:focus{outline:0;border-color:var(--hot);box-shadow:0 0 0 4px rgba(227,6
     if (e.key === 'Enter' && e.target.matches('tr[data-open]')) { const o = find(e.target.dataset.open); if (o) drawerOpen(o); }
   });
   $('#drClose').addEventListener('click', drawerClose); $('#scrim').addEventListener('click', drawerClose);
-  const shift = (n) => { weekStart = addDays(weekStart, 7 * n); stageFilter = ''; renderAll(); };
+  const shift = (n) => {
+    weekStart = addDays(weekStart, 7 * n); stageFilter = '';
+    const v = $('#v-week').hidden ? $('#v-bake') : $('#v-week');
+    skipFlip = true; renderAll(); skipFlip = false;
+    const fresh2 = v === $('#v-week') ? [$('#wkTitle'), $('#wkSub'), ...$$('#days > .day')] : [$('#bkSub'), ...$$('#bkList > *')];
+    enter(fresh2, { x: n * 60, y: 0, step: 45, dur: 650 });
+  };
+
   $('#wkPrev').addEventListener('click', () => shift(-1)); $('#wkNext').addEventListener('click', () => shift(1));
   $('#bkPrev').addEventListener('click', () => shift(-1)); $('#bkNext').addEventListener('click', () => shift(1));
-  $('#wkToday').addEventListener('click', () => { weekStart = defaultWeek(); renderAll(); });
+  $('#wkToday').addEventListener('click', () => { const was = +weekStart; weekStart = defaultWeek(); skipFlip = was !== +weekStart; renderAll(); skipFlip = false; if (was !== +weekStart) enter([$('#wkTitle'), ...$$('#days > .day')], { x: Math.sign(+weekStart - was) * 60, y: 0, step: 45 }); });
   $('#q').addEventListener('input', renderAllOrders);
   $('#csv').addEventListener('click', csv);
   $('#bkCopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(bakeText()); toast('Bake list copied'); } catch (e) { toast('Copy did not work here'); } });
   $('#prep').addEventListener('input', (e) => { try { localStorage.setItem(e.target.dataset.key, e.target.value); } catch (x) {} });
-  $('#refresh').addEventListener('click', () => load().then(() => toast('Up to date')).catch(() => toast('Could not refresh')));
-  $('#resetDemo').addEventListener('click', () => { try { localStorage.removeItem(DEMO); } catch (e) {} load(); toast('Sample reset'); });
+  async function refresh(quiet) {
+    const b = $('#refresh'); b.classList.add('spin');
+    try { await load(); if (!quiet) toast('Up to date'); }
+    catch (e) { const live = $('#synced'); live.classList.add('off'); $('span', live).textContent = 'Offline · retrying'; if (!quiet) toast('Could not refresh'); }
+    finally { setTimeout(() => b.classList.remove('spin'), 400); }
+  }
+  $('#refresh').addEventListener('click', () => refresh(false));
+  // Stay in sync with the shop: new paid orders and status changes from another device show up on their own.
+  setInterval(() => { if (!$('#app').hidden && document.visibilityState === 'visible') refresh(true); }, 30000);
+  document.addEventListener('visibilitychange', () => { if (!$('#app').hidden && document.visibilityState === 'visible') refresh(true); });
+  addEventListener('storage', (e) => { if (demo && !$('#app').hidden && (e.key === PREVIEW || e.key === DEMO)) refresh(true); });
+  $('#resetDemo').addEventListener('click', () => { try { localStorage.removeItem(DEMO); localStorage.removeItem(PREVIEW); } catch (e) {} ORDERS = []; loadedOnce = false; fresh.clear(); load(); toast('Sample reset'); });
   $('#signout').addEventListener('click', () => { try { sessionStorage.removeItem(KEY); } catch (e) {} location.reload(); });
 
-  function showApp() { $('#signin').hidden = true; $('#app').hidden = false; const h = location.hash.slice(1); tab(['week', 'all', 'bake'].includes(h) ? h : 'week'); }
-  function showSignin(msg) { $('#app').hidden = true; $('#signin').hidden = false; $('#signinErr').textContent = msg || ''; setTimeout(() => $('#pw').focus(), 50); }
+  function showApp() {
+    const go = () => {
+      $('#signin').hidden = true; $('#signin').classList.remove('leaving'); $('#app').hidden = false;
+      const h = location.hash.slice(1); curTab = ''; tab(TABS.includes(h) ? h : 'week');
+      enter([$('header .h-row'), $('nav.tabs')], { y: -14, step: 70, dur: 600 });
+    };
+    if (!$('#signin').hidden && !still) { $('#signin').classList.add('leaving'); setTimeout(go, 380); } else go();
+  }
+  function showSignin(msg) {
+    const wasOpen = !$('#signin').hidden;
+    $('#app').hidden = true; $('#signin').hidden = false; $('#signinErr').textContent = msg || '';
+    if (wasOpen && msg) { const p = $('#signin .panel'); p.classList.remove('shake'); void p.offsetWidth; p.classList.add('shake'); }
+    setTimeout(() => $('#pw').focus(), 50);
+  }
   async function startReal() {
     try { await load(); try { sessionStorage.setItem(KEY, pw); } catch (e) {} showApp(); }
     catch (e) {

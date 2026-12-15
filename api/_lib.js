@@ -68,16 +68,30 @@ async function listOrders(key, { dropId, max = 1000 } = {}) {
   return out;
 }
 
-// Remaining stock per item for the current drop.
+// Treats held by customers who are on Stripe's payment page right now.
+// Checkout links expire after 31 minutes, so a hold never lasts longer than that.
+async function heldInCheckout(key, dropId) {
+  const held = {};
+  const params = { status: 'open', limit: '100', 'created[gte]': String(Math.floor(Date.now() / 1000) - 32 * 60) };
+  const page = await stripe(key, 'checkout/sessions', { params });
+  for (const s of page.data) {
+    if ((s.metadata || {}).drop !== dropId) continue;
+    for (const l of unpackLines((s.metadata || {}).lines)) held[l.id] = (held[l.id] || 0) + l.qty;
+  }
+  return held;
+}
+
+// Remaining stock per item for the current drop: total minus paid orders minus treats held in checkout.
 async function stockLeft(key) {
   const left = {};
   for (const it of menu.items) left[it.id] = it.stock ?? 99;
   if (!key) return left;
-  const orders = await listOrders(key, { dropId: menu.drop.id });
+  const [orders, held] = await Promise.all([listOrders(key, { dropId: menu.drop.id }), heldInCheckout(key, menu.drop.id).catch(() => ({}))]);
   for (const o of orders) {
     if (o.status === 'cancelled') continue;
     for (const l of o.lines) if (l.id in left) left[l.id] -= l.qty;
   }
+  for (const id in held) if (id in left) left[id] -= held[id];
   for (const id in left) left[id] = Math.max(0, left[id]);
   return left;
 }
@@ -91,4 +105,4 @@ function ownerOk(req) {
   return crypto.timingSafeEqual(a, b);
 }
 
-module.exports = { menu, stripe, listOrders, stockLeft, packLines, unpackLines, ownerOk, STATUSES };
+module.exports = { menu, stripe, toOrder, listOrders, stockLeft, packLines, unpackLines, ownerOk, STATUSES };
