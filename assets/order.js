@@ -21,6 +21,9 @@
   const LOCK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 
   let MENU = null;
+  let LEFT = {}; // remaining stock per item id
+  const leftOf = (id) => (id in LEFT ? LEFT[id] : (byId(id)?.stock ?? 99));
+  const capOf = (id) => Math.min(byId(id).maxPerOrder || 99, leftOf(id));
   const byId = (id) => MENU.items.find((i) => i.id === id);
 
   // ---------- state ----------
@@ -36,7 +39,7 @@
 
   function add(id, option, qty) {
     const item = byId(id);
-    const room = (item.maxPerOrder || 99) - qtyOf(id);
+    const room = capOf(id) - qtyOf(id);
     const n = Math.max(0, Math.min(qty, room));
     if (!n) return 0;
     const hit = S.lines.find((l) => l.id === id && l.option === option);
@@ -56,6 +59,7 @@
           <img src="${it.image}" alt="${esc(it.name)}" loading="lazy">
           <div class="p-price"><svg viewBox="0 0 220 76" aria-hidden="true"><path d="${WAVY}" fill="#6E0B3E" transform="translate(4 5)"/><path d="${WAVY}" fill="#E33C8C"/><text x="110" y="51" text-anchor="middle" font-family="Gluten" font-weight="900" font-size="36" fill="#fff">${money(it.price)}</text></svg></div>
           ${it.tag ? `<span class="p-tag">${esc(it.tag)}</span>` : ''}
+          <span class="p-left" data-left="${it.id}"></span>
         </div>
         <div class="p-body">
           <h3 class="p-name">${esc(it.name)}</h3>
@@ -75,7 +79,7 @@
     $$('.pcard', grid).forEach((card) => {
       const id = card.dataset.id; let q = 1;
       const out = $('output', card);
-      const max = () => Math.max(1, (byId(id).maxPerOrder || 99) - qtyOf(id));
+      const max = () => Math.max(1, capOf(id) - qtyOf(id));
       card.addEventListener('click', (e) => {
         const chip = e.target.closest('.chip');
         if (chip) { $$('.chip', card).forEach((c) => c.setAttribute('aria-checked', String(c === chip))); return; }
@@ -97,6 +101,26 @@
         }
       });
     });
+  }
+
+  function paintStock() {
+    MENU.items.forEach((it) => {
+      const n = leftOf(it.id);
+      const badge = $(`[data-left="${it.id}"]`); const card = $(`.pcard[data-id="${it.id}"]`);
+      if (!badge || !card) return;
+      badge.textContent = n <= 0 ? 'Sold out' : `${n} left`;
+      badge.classList.toggle('low', n > 0 && n <= 5);
+      card.classList.toggle('soldout', n <= 0);
+      const btn = $('[data-add]', card); btn.disabled = n <= 0;
+      if (n <= 0) $('span', btn).textContent = 'Sold out';
+    });
+  }
+  async function loadStock() {
+    try {
+      const r = await fetch('/api/stock', { cache: 'no-store' });
+      if (r.ok) { const j = await r.json(); if (j && j.left) LEFT = j.left; }
+    } catch (e) { /* static preview: fall back to menu.json stock */ }
+    paintStock();
   }
 
   // ---------- floating cart ----------
@@ -147,7 +171,7 @@
     return `<ul class="lines">${S.lines.map((l, i) => { const it = byId(l.id); return it ? `
       <li class="line"><img src="${it.image}" alt="">
         <div><div class="line-name">${esc(it.name)}</div>${l.option ? `<div class="line-opt">${esc(it.option.label)}: ${esc(l.option)}</div>` : ''}<div class="line-price">${money(it.price * l.qty)}</div></div>
-        <div class="line-r"><div class="qty sm"><button type="button" data-line="${i}" data-d="-1" aria-label="One fewer ${esc(it.name)}">–</button><output>${l.qty}</output><button type="button" data-line="${i}" data-d="1" aria-label="One more ${esc(it.name)}" ${qtyOf(l.id) >= (it.maxPerOrder || 99) ? 'disabled' : ''}>+</button></div>
+        <div class="line-r"><div class="qty sm"><button type="button" data-line="${i}" data-d="-1" aria-label="One fewer ${esc(it.name)}">–</button><output>${l.qty}</output><button type="button" data-line="${i}" data-d="1" aria-label="One more ${esc(it.name)}" ${qtyOf(l.id) >= capOf(l.id) ? 'disabled' : ''}>+</button></div>
         <button type="button" class="line-x" data-rm="${i}">Remove</button></div></li>` : ''; }).join('')}</ul>
       <p style="margin:18px 2px 0;font-size:14px;color:#7A4655;line-height:1.5">Limited quantities each drop. Your treats are reserved once you pay.</p>`;
   }
@@ -172,7 +196,7 @@
         <div class="row2"><div class="field"><label for="f-city">City</label><input id="f-city" autocomplete="address-level2" value="${esc(S.address.city)}" data-addr="city"></div>
         <div class="field"><label for="f-zip">ZIP</label><input id="f-zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" value="${esc(S.address.zip)}" data-addr="zip"></div></div>
         <p style="margin:4px 0 0;font-size:13px;color:#7A4655">${esc(d.delivery.note)}</p>
-      </fieldset>` : `<div class="where"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E33C8C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b>${esc(d.location)}</b>We'll send the exact pickup address with your order confirmation.</div></div>`}`;
+      </fieldset>` : `<div class="where"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E33C8C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b>${esc(d.location)}</b>${esc(d.address || '')}<br>Bring your order name. We'll text you if anything changes.</div></div>`}`;
   }
 
   function viewYou() {
@@ -193,7 +217,7 @@
 
   function viewPay() {
     const it = S.lines.map((l) => { const x = byId(l.id); return `<li><span>${l.qty} × ${esc(x.name)}${l.option ? ` <span style="color:#7A4655">(${esc(l.option)})</span>` : ''}</span><span>${money(x.price * l.qty)}</span></li>`; }).join('');
-    const where = S.method === 'delivery' ? `Delivery to ${esc(S.address.line1)}, ${esc(S.address.city)} ${esc(S.address.zip)}` : `Pickup at ${esc(MENU.drop.location)}`;
+    const where = S.method === 'delivery' ? `Delivery to ${esc(S.address.line1)}, ${esc(S.address.city)} ${esc(S.address.zip)}` : `Pickup at ${esc(MENU.drop.location)}, ${esc(MENU.drop.address || '')}`;
     return `
       <div class="card"><h4>Your box <button type="button" data-goto="0">Edit</button></h4><ul>${it}</ul></div>
       <div class="card"><h4>When &amp; where <button type="button" data-goto="1">Edit</button></h4><p><b>${whenText()}</b><br>${where}</p></div>
@@ -278,7 +302,7 @@
       const r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.url) { window.location.href = j.url; return; }
-      if (j.error && j.error !== 'payments_not_configured') { $('.d-err', drawer()).textContent = j.message || 'Something went wrong. Please try again.'; render(); return; }
+      if (j.error && j.error !== 'payments_not_configured') { if (j.left) { LEFT = j.left; paintStock(); } render(); $('.d-err', drawer()).textContent = j.message || 'Something went wrong. Please try again.'; return; }
       preview();
     } catch (e) {
       preview();
@@ -326,7 +350,7 @@
     if (!MENU) return;
     load();
     S.lines = S.lines.filter((l) => byId(l.id));
-    renderShop(); syncFab();
+    renderShop(); paintStock(); syncFab(); loadStock();
 
     const d = drawer();
     $('.d-close', d).addEventListener('click', close);

@@ -1,7 +1,7 @@
 // POST /api/checkout — creates a Stripe Checkout Session for a box.
 // Prices are always re-read from menu.json on the server, never trusted from the browser.
 // Needs the STRIPE_SECRET_KEY environment variable (Vercel → Project → Settings → Environment Variables).
-const menu = require('../menu.json');
+const { menu, stockLeft, packLines } = require('./_lib');
 
 const clean = (v, max = 200) => String(v ?? '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max);
 
@@ -25,7 +25,8 @@ module.exports = async (req, res) => {
   // ---- items ----
   const lines = [];
   const perItem = {};
-  for (const raw of body.items.slice(0, 20)) {
+  if (body.items.length > 10) return fail(res, 400, 'too_many_lines', 'That is a lot of treats! Please split it into two orders.');
+  for (const raw of body.items) {
     const item = menu.items.find((i) => i.id === raw.id);
     const qty = Number.parseInt(raw.qty, 10);
     if (!item || !Number.isInteger(qty) || qty < 1 || qty > 20) return fail(res, 400, 'bad_item', 'Something in your box is no longer available.');
@@ -61,6 +62,18 @@ module.exports = async (req, res) => {
     return fail(res, 400, 'bad_contact', 'Add your name, email and phone number.');
   }
 
+  // ---- stock ----
+  let left;
+  try { left = await stockLeft(key); } catch (e) { console.error(e); return fail(res, 502, 'stripe_unreachable', 'We could not reach the payment service. Please try again.'); }
+  for (const id of Object.keys(perItem)) {
+    if (perItem[id] > (left[id] ?? 0)) {
+      const item = menu.items.find((x) => x.id === id);
+      const n = left[id] ?? 0;
+      res.status(409).json({ error: 'sold_out', left, message: n ? `Only ${n} ${item.name} left. Lower the quantity and try again.` : `${item.name} just sold out. Remove it to continue.` });
+      return;
+    }
+  }
+
   // ---- Stripe Checkout Session (REST, no SDK needed) ----
   const origin = req.headers.origin || `https://${req.headers.host}`;
   const p = new URLSearchParams();
@@ -85,12 +98,16 @@ module.exports = async (req, res) => {
   }
   const when = `${day.weekday} ${day.month} ${day.day}, ${f.window}`;
   const meta = {
-    drop: drop.id, method, when, name, phone,
+    drop: drop.id, method, when, date: day.date, window: f.window, name, phone,
+    fee: method === 'delivery' ? String(drop.delivery.fee || 0) : '0',
+    lines: packLines(lines.map((l) => ({ id: l.item.id, option: l.option, qty: l.qty }))),
     address: address || drop.location,
     items: lines.map((l) => `${l.qty}x ${l.item.name}${l.option ? ` (${l.option})` : ''}`).join('; ').slice(0, 500),
     notes: notes.slice(0, 500),
   };
   for (const [k, v] of Object.entries(meta)) if (v) p.set(`metadata[${k}]`, v);
+  p.set('payment_intent_data[metadata][drop]', drop.id);
+  p.set('payment_intent_data[metadata][fulfillment]', 'new');
   p.set('payment_intent_data[description]', `${drop.name}: ${method} ${when}`.slice(0, 500));
 
   try {
