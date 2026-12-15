@@ -34,6 +34,7 @@ h1,h2,h3{text-wrap:balance}
 @media (max-width:620px){.reel{flex-basis:80%}.hide-sm{display:none!important}.g-xl{font-size:44px!important}.g-lg{font-size:36px!important}}
 @media (prefers-reduced-motion:reduce){.bob,.pop,.pop-b,.spin-slow,.twinkle,.pop.bob,.wig-h:hover,.ltr:hover{animation:none!important}.par{transform:none!important}*{scroll-behavior:auto!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="assets/order.css">
 </head>
 <body>
 <div style="width:100%;overflow:hidden;background:#FFFFFF">
@@ -68,8 +69,9 @@ h1,h2,h3{text-wrap:balance}
       <a href="#contact">Contact Us</a>
     </div>
     <div style="flex:1 1 0;display:flex;justify-content:flex-end">
-      <a href="https://www.hotplate.com/itsinthefilling" aria-label="Order on Hotplate" class="arrow-btn" style="width:50px;height:50px;border-radius:50%;border:2.5px solid #E33C8C;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.4)">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E33C8C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <a href="#order" data-open-box aria-label="Open your box" class="arrow-btn" style="position:relative;width:50px;height:50px;border-radius:50%;border:2.5px solid #E33C8C;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.4);color:#E33C8C">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18l-1.5 11h-15z"/><path d="M8 9V7a4 4 0 0 1 8 0v2"/></svg>
+        <span data-box-count hidden style="position:absolute;right:-6px;top:-6px;min-width:22px;height:22px;padding:0 5px;box-sizing:border-box;border-radius:999px;background:#6E0B3E;color:#FFFFFF;font:800 12px/22px 'Gluten',cursive;text-align:center">0</span>
       </a>
     </div>
   </div>
@@ -93,7 +95,7 @@ h1,h2,h3{text-wrap:balance}
     <!-- centered copy -->
     <div style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center">
       <!-- speech bubble -->
-      <a href="https://www.hotplate.com/itsinthefilling" class="wig-h" style="position:relative;display:inline-block;transform:rotate(-3deg);margin-bottom:22px">
+      <a href="#order" class="wig-h" style="position:relative;display:inline-block;transform:rotate(-3deg);margin-bottom:22px">
         <svg aria-hidden="true" viewBox="0 0 300 74" preserveAspectRatio="none" style="position:absolute;inset:0 0 -12px 0;width:100%;height:calc(100% + 12px);overflow:visible"><path d="M18 8C70 2 120 6 160 4s106 0 124 8c12 6 10 34 0 42-14 10-80 6-120 8-6 0-14 0-22 0l-26 16 2-16c-34 0-62 0-98 0C6 60 2 50 4 34 6 20 6 10 18 8Z" fill="#FFFFFF" stroke="#6E0B3E" stroke-width="2.5" stroke-linejoin="round"/></svg>
         <span style="position:relative;display:flex;align-items:center;gap:8px;padding:11px 22px 12px 18px;font-family:'Gluten',cursive;font-weight:700;font-size:16px;color:#6E0B3E;white-space:nowrap">
           <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z" fill="#E33C8C"/></svg>
@@ -110,9 +112,9 @@ h1,h2,h3{text-wrap:balance}
       <p style="margin:74px 0 0 0;font-size:18px;line-height:1.6;color:#4A0E2C;max-width:470px">Giant stuffed cookies, fudgy brownies and artisanal cheesecakes, baked fresh in San Diego. Because the best part is always inside.</p>
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:22px 50px;margin-top:30px">
         <!-- playful blob CTA -->
-        <a href="https://www.hotplate.com/itsinthefilling" class="cta-blob" style="position:relative;display:inline-flex;align-items:center;padding:26px 76px 30px 34px;color:#FFFFFF;rotate:-2deg">
+        <a href="#order" class="cta-blob" style="position:relative;display:inline-flex;align-items:center;padding:26px 76px 30px 34px;color:#FFFFFF;rotate:-2deg">
           <svg aria-hidden="true" viewBox="0 0 280 80" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible"><path d="M18 10C52 0 96 12 138 6s88-6 116 4c20 8 24 30 20 48-4 16-24 22-62 20s-80 4-120 2S16 76 8 60C0 44 2 18 18 10Z" fill="#E33C8C" transform="translate(5 8)"/><path d="M18 10C52 0 96 12 138 6s88-6 116 4c20 8 24 30 20 48-4 16-24 22-62 20s-80 4-120 2S16 76 8 60C0 44 2 18 18 10Z" fill="#6E0B3E"/></svg>
-          <span style="position:relative;font-family:'Gluten',cursive;font-weight:800;font-size:20px;letter-spacing:.01em;white-space:nowrap">Order on Hotplate</span>
+          <span style="position:relative;font-family:'Gluten',cursive;font-weight:800;font-size:20px;letter-spacing:.01em;white-space:nowrap">Start your order</span>
           <span class="cta-flower" style="position:absolute;right:-10px;top:50%;width:62px;height:62px;margin-top:-31px">
             <svg viewBox="0 0 40 40" aria-hidden="true" style="width:100%;height:100%;display:block"><g fill="#FFF1F6" stroke="#6E0B3E" stroke-width="1.6"><circle cx="20" cy="8" r="8"/><circle cx="31" cy="15" r="8"/><circle cx="28" cy="29" r="8"/><circle cx="12" cy="29" r="8"/><circle cx="9" cy="15" r="8"/></g><circle cx="20" cy="20" r="12" fill="#FFF1F6"/><path d="M14 20h12M21 15l5 5-5 5" fill="none" stroke="#6E0B3E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </span>
@@ -170,9 +172,27 @@ h1,h2,h3{text-wrap:balance}
   <img class="bob hide-sm" src="assets/img/red-velvet-oreo-cookie.webp" alt="Red velvet Oreo stuffed cookie" style="--r:12deg;position:absolute;right:1%;bottom:-150px;width:min(24vw,320px);z-index:5;animation-delay:-2s">
 </div>
 
+<!-- ============ SHOP: BUILD YOUR BOX ============ -->
+<section id="order" class="shop" aria-labelledby="shopTitle">
+  <svg aria-hidden="true" viewBox="0 0 1440 120" preserveAspectRatio="none" style="position:absolute;left:0;top:0;width:100%;height:110px;display:block"><path d="M0 0 H1440 V30 C1080 120 360 120 0 30Z" fill="#6E0B3E"/></svg>
+  <svg aria-hidden="true" viewBox="0 0 1440 800" preserveAspectRatio="none" style="position:absolute;left:0;top:140px;width:100%;height:720px;display:block"><path d="M0 200 C240 120 420 260 600 220 C820 170 980 60 1200 120 C1320 150 1400 210 1440 240 L1440 470 C1280 400 1120 520 940 560 C740 600 520 480 320 520 C180 548 80 600 0 640Z" fill="#FFE3EE" opacity=".7"/></svg>
+  <div class="shop-in">
+    <span class="shop-tag"><svg class="bg" viewBox="0 0 300 74" preserveAspectRatio="none" aria-hidden="true"><path d="M18 8C70 2 120 6 160 4s106 0 124 8c12 6 10 34 0 42-14 10-80 6-120 8-6 0-14 0-22 0l-26 16 2-16c-34 0-62 0-98 0C6 60 2 50 4 34 6 20 6 10 18 8Z" fill="#FFFFFF" stroke="#6E0B3E" stroke-width="2.5" stroke-linejoin="round"/></svg><span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z" fill="#E33C8C"/></svg>Now taking orders: Christmas Sweet Shop</span></span>
+    <h2 id="shopTitle">Build your sweet box</h2>
+    <p class="shop-sub">Pick your treats, choose pickup or delivery, and pay right here. Quantities are limited each drop, so grab yours early.</p>
+    <div class="shop-facts">
+      <span class="fact"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E33C8C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Dec 22, 23 &amp; 24</span>
+      <span class="fact"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E33C8C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Pickup in Chula Vista</span>
+      <span class="fact"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E33C8C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Local delivery</span>
+      <span class="fact"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E33C8C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Secure card checkout</span>
+    </div>
+    <div id="shopGrid" class="shop-grid" aria-live="polite"></div>
+  </div>
+</section>
+
 <!-- ============ CREAM: COOKIE CAROUSEL ============ -->
 <div id="menu" style="position:relative;background:#FBE6DF;padding:150px 0 220px 0">
-  <svg aria-hidden="true" viewBox="0 0 1440 120" preserveAspectRatio="none" style="position:absolute;left:0;top:0;width:100%;height:110px;display:block"><path d="M0 0 H1440 V30 C1080 120 360 120 0 30Z" fill="#6E0B3E"/></svg>
+  <svg aria-hidden="true" viewBox="0 0 1440 120" preserveAspectRatio="none" style="position:absolute;left:0;top:0;width:100%;height:110px;display:block"><path d="M0 0 H1440 V30 C1080 120 360 120 0 30Z" fill="#FFF1F6"/></svg>
   <svg aria-hidden="true" viewBox="0 0 1440 800" preserveAspectRatio="none" style="position:absolute;left:0;top:120px;width:100%;height:640px;display:block"><path d="M0 120 C260 60 420 180 560 300 C700 420 900 360 1040 240 C1180 120 1320 140 1440 200 L1440 420 C1300 380 1200 420 1100 520 C960 660 720 700 560 600 C400 500 240 420 0 470Z" fill="#FFFFFF" opacity=".38"/></svg>
   <div style="position:relative;max-width:1100px;margin:0 auto;padding:0 32px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:40px">
     <h2 class="g-lg" style="margin:0;font-family:'Gluten',cursive;font-weight:900;font-size:56px;line-height:1.08;color:#6B2A14;text-transform:uppercase;text-align:center;max-width:900px">Experience cookies that put the filling first</h2>
@@ -345,7 +365,7 @@ h1,h2,h3{text-wrap:balance}
     </div>
     <div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:26px">
       <h2 class="g-lg" style="margin:0;font-family:'Gluten',cursive;font-weight:900;font-size:56px;line-height:1.08;color:#1E0A12;text-transform:uppercase;max-width:480px">Ready to taste the filling? Order now!</h2>
-      <a href="https://www.hotplate.com/itsinthefilling" style="display:inline-flex;align-items:center;gap:14px;background:#EC4899;color:#FFFFFF;font-size:16px;font-weight:600;padding:8px 8px 8px 26px;border-radius:999px;box-shadow:0 10px 24px rgba(236,72,153,.35)">Order on Hotplate
+      <a href="#order" style="display:inline-flex;align-items:center;gap:14px;background:#EC4899;color:#FFFFFF;font-size:16px;font-weight:600;padding:8px 8px 8px 26px;border-radius:999px;box-shadow:0 10px 24px rgba(236,72,153,.35)">Build your box
         <span style="width:40px;height:40px;border-radius:50%;background:#FFB9D3;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6E0B3E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
       <span style="font-size:14px;line-height:1.55;color:#5E2340;max-width:360px">Christmas Sweet Shop preorders are open: pickup or delivery Dec 22, 23 and 24 from our Chula Vista kitchen.</span>
@@ -375,7 +395,6 @@ h1,h2,h3{text-wrap:balance}
       </div>
       <div style="display:flex;flex-direction:column;gap:4px;font-size:13px;color:#5E2340;margin-top:30px">
         <span>© 2026 It's in the Filling! All rights reserved.</span>
-        <span>Orders powered by <a href="https://www.hotplate.com/itsinthefilling" style="text-decoration:underline">Hotplate</a></span>
       </div>
     </div>
     <div style="flex:1 1 460px;min-width:0;position:relative;height:460px;overflow:hidden;align-self:flex-end">
@@ -441,5 +460,23 @@ h1,h2,h3{text-wrap:balance}
   }
 })();
 </script>
+
+<!-- ============ ORDERING UI ============ -->
+<div id="boxFab" class="fab"><button type="button" class="blob-btn" aria-label="Open your box"><svg class="bg" viewBox="0 0 280 80" preserveAspectRatio="none" aria-hidden="true"><path d="M18 10C52 0 96 12 138 6s88-6 116 4c20 8 24 30 20 48-4 16-24 22-62 20s-80 4-120 2S16 76 8 60C0 44 2 18 18 10Z" fill="#E33C8C" transform="translate(5 7)"/><path d="M18 10C52 0 96 12 138 6s88-6 116 4c20 8 24 30 20 48-4 16-24 22-62 20s-80 4-120 2S16 76 8 60C0 44 2 18 18 10Z" fill="#6E0B3E"/></svg><span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18l-1.5 11h-15z"/><path d="M8 9V7a4 4 0 0 1 8 0v2"/></svg>Your box <span class="count">0</span><span class="fab-total" style="opacity:.85;font-weight:700">$0</span></span></button></div>
+<div id="boxScrim" class="o-scrim"></div>
+<aside id="boxDrawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="boxTitle" aria-hidden="true">
+  <svg class="edge" viewBox="0 0 24 800" preserveAspectRatio="none" aria-hidden="true"><path d="M24 0 C10 40 10 80 18 120 S6 200 16 260 S4 340 14 400 S6 480 18 540 S8 620 16 680 S10 760 24 800 Z" fill="#FFF1F6"/></svg>
+  <div class="d-head"><h2 id="boxTitle" class="d-title">Your sweet box</h2><button type="button" class="d-close" aria-label="Close your box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6E0B3E" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <ol class="steps" aria-label="Checkout steps"></ol>
+  <div class="d-body"></div>
+  <div class="d-foot">
+    <div class="tot"></div>
+    <p class="d-err" role="alert"></p>
+    <div class="d-actions"><button type="button" class="d-back" hidden>Back</button><button type="button" class="blob-btn lg" data-next><svg class="bg" viewBox="0 0 280 80" preserveAspectRatio="none" aria-hidden="true"><path d="M18 10C52 0 96 12 138 6s88-6 116 4c20 8 24 30 20 48-4 16-24 22-62 20s-80 4-120 2S16 76 8 60C0 44 2 18 18 10Z" fill="#E33C8C" transform="translate(5 7)"/><path d="M18 10C52 0 96 12 138 6s88-6 116 4c20 8 24 30 20 48-4 16-24 22-62 20s-80 4-120 2S16 76 8 60C0 44 2 18 18 10Z" fill="#6E0B3E"/></svg><span>Next</span></button></div>
+    <div class="secure" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Secure checkout powered by Stripe. Card details never touch our site.</div>
+  </div>
+</aside>
+<div id="boxModal" class="o-modal"></div>
+<script src="assets/order.js"></script>
 </body>
 </html>

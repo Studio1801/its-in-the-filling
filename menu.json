@@ -1,0 +1,54 @@
+{
+  "_comment": "Single source of truth for what customers can order. Prices are in cents. The checkout API re-reads this file, so changing a price here changes what Stripe charges. PLACEHOLDER prices and options: confirm against the Hotplate drop before launch.",
+  "currency": "usd",
+  "drop": {
+    "id": "christmas-sweet-shop-2026",
+    "name": "Christmas Sweet Shop",
+    "blurb": "The holidays are sweeter with cheesecake. Preorder for Christmas dinner, a family gathering, or just yourself.",
+    "dates": "Dec 22, 23 & 24",
+    "location": "It's in the Filling Kitchen, Chula Vista",
+    "open": true,
+    "pickup": true,
+    "delivery": { "enabled": true, "fee": 1000, "note": "Local delivery around San Diego. A flat fee is added at checkout." },
+    "days": [
+      { "date": "2026-12-22", "weekday": "Mon", "day": "22", "month": "Dec",
+        "windows": ["12–1 PM", "1–2 PM", "2–3 PM", "3–4 PM", "4–5 PM", "5–6 PM", "6–7 PM"] },
+      { "date": "2026-12-23", "weekday": "Tue", "day": "23", "month": "Dec",
+        "windows": ["12–1 PM", "1–2 PM", "2–3 PM", "3–4 PM", "4–5 PM", "5–6 PM", "6–7 PM"] },
+      { "date": "2026-12-24", "weekday": "Wed", "day": "24", "month": "Dec",
+        "windows": ["10–11 AM", "11 AM–12 PM", "12–1 PM", "1–2 PM"] }
+    ]
+  },
+  "items": [
+    {
+      "id": "quarter-sheet-cheesecake",
+      "name": "1/4 Sheet Cheesecake",
+      "desc": "A quarter sheet of our creamy, extra-loaded cheesecake. Made for sharing at the holiday table.",
+      "price": 5500,
+      "image": "assets/img/strawberry-cheesecake.webp",
+      "tag": "Fan fave",
+      "option": { "label": "Flavor", "choices": ["Biscoff", "Oreo", "Strawberry"] },
+      "maxPerOrder": 4
+    },
+    {
+      "id": "cheesecake-cupcakes-6",
+      "name": "6-Pack Cheesecake Cupcakes",
+      "desc": "Six mini cheesecakes in one box. Go assorted or pick a single flavor.",
+      "price": 2400,
+      "image": "assets/img/oreo-cheesecake-cupcake.webp",
+      "tag": "Giftable",
+      "option": { "label": "Box", "choices": ["Assorted", "Biscoff", "Oreo", "Guava", "De la Rosa"] },
+      "maxPerOrder": 6
+    },
+    {
+      "id": "cheesecake-cupcakes-12",
+      "name": "12-Pack Cheesecake Cupcakes",
+      "desc": "A dozen mini cheesecakes for the whole family. The easiest dessert you'll bring this year.",
+      "price": 4400,
+      "image": "assets/img/biscoff-cheesecake.webp",
+      "tag": "Party size",
+      "option": { "label": "Box", "choices": ["Assorted", "Biscoff", "Oreo", "Guava", "De la Rosa"] },
+      "maxPerOrder": 4
+    }
+  ]
+}
